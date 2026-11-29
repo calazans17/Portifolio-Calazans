@@ -14,7 +14,14 @@
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <header class="top">
     <div class="wrap nav">
-      <nav aria-label="Navegação principal"><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a><a class="nav-linkedin" href="https://www.linkedin.com/in/pedro-augusto-603a95215">LinkedIn <span aria-hidden="true">↗</span></a></nav>
+      <nav aria-label="Navegação principal">
+        <a class="nav-about" href="#sobre">Sobre mim</a>
+        <div class="nav-social">
+          <a class="nav-external" href="https://github.com/calazans17">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="nav-external" href="https://www.linkedin.com/in/pedro-augusto-603a95215">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="nav-external" href="https://wa.me/5531983107453">WhatsApp <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
     </div>
   </header>
   <main id="conteudo">
@@ -24,8 +31,19 @@
         <p class="kicker"><span class="status"></span> DESENVOLVEDOR FULL STACK</p>
         <h1 id="nome">Pedro<br><span>Calazans<span class="cursor">_</span></span></h1>
         <p class="intro">Construo aplicações web, integro sistemas e automatizo processos. Fora do trabalho, dou vida às minhas ideias em código.</p>
-        <div class="actions"><a class="button primary" href="#projetos">Explorar projetos ↓</a><a class="button" href="https://github.com/calazans17">GitHub ↗</a></div>
+        <div class="actions"><a class="button primary" href="#projetos">Explorar projetos ↓</a></div>
       </div>
+      <figure class="hero-portrait">
+        <img src="assets/pedro-calazans.png" alt="Pedro Calazans" width="967" height="713" fetchpriority="high">
+        <figcaption>
+          <ul class="portrait-facts">
+            <li><strong>Localização</strong><span>Belo Horizonte, MG, Brasil</span></li>
+            <li><strong>Idioma</strong><span>Inglês técnico</span></li>
+            <li><strong>Linguagens</strong><span>PHP, Go, C#, JavaScript e TypeScript</span></li>
+            <li><strong>Formação</strong><span>Sistemas de Informação · PUC Minas</span></li>
+          </ul>
+        </figcaption>
+      </figure>
     </section>
     <section class="work wrap" id="projetos" aria-labelledby="work-title">
       <div class="section-head"><div><p class="kicker">PORTFÓLIO</p><h2 id="work-title">Projetos<span class="accent">.</span></h2></div>
@@ -38,13 +56,32 @@
       <noscript>Ative o JavaScript para explorar os projetos.</noscript>
     </section>
     <section class="about wrap" id="sobre" aria-labelledby="about-title">
-      <div><p class="kicker">SOBRE MIM</p><h2 id="about-title">Do código<br>à produção<span class="accent">.</span></h2></div>
-      <div class="about-copy"><p>Sou desenvolvedor full stack e estudante de Sistemas de Informação na PUC Minas. Na Rede Phoenix, trabalho com sistemas internos, integrações e pipelines de dados. Na Tecnol, trabalhei com aplicações web, deploys e integrações.</p>
-      <ul class="tags" aria-label="Tecnologias"><li>Laravel</li><li>Go</li><li>C#</li><li>Vue.js</li><li>React</li><li>MySQL</li><li>ClickHouse</li><li>Docker</li><li>GitHub Actions</li></ul></div>
-    </section>
-    <section class="contact wrap" id="contato" aria-labelledby="contact-title">
-      <div><p class="kicker">CONTATO</p><h2 id="contact-title">Vamos conversar<span class="accent">?</span></h2></div>
-      <div class="actions"><a class="button primary" href="mailto:pedroalvescalazans@gmail.com">Enviar e-mail ↗</a><a class="button" href="https://www.linkedin.com/in/pedro-augusto-603a95215">LinkedIn ↗</a><a class="button" href="https://wa.me/5531983107453">WhatsApp ↗</a></div>
+      <div>
+        <p class="kicker">SOBRE MIM</p>
+        <h2 id="about-title">Do suporte<br>à produção<span class="accent">.</span></h2>
+        <p class="about-intro">Comecei no suporte de TI, acompanhando de perto como as pessoas usam os sistemas no dia a dia. Hoje desenvolvo aplicações web, integrações e rotinas de dados em produção. Também curso Sistemas de Informação na PUC Minas.</p>
+        <ul class="tags" aria-label="Tecnologias"><li>Laravel</li><li>Go</li><li>C#</li><li>Vue.js</li><li>React</li><li>MySQL</li><li>ClickHouse</li><li>Docker</li><li>GitHub Actions</li></ul>
+      </div>
+      <ol class="career" aria-label="Experiência profissional, da mais recente à mais antiga">
+        <li>
+          <p class="career-date">Ago 2026 – atual</p>
+          <h3>Rede Phoenix</h3>
+          <p class="career-role">Desenvolvedor Full Stack</p>
+          <p>Atuo no BI da rede de postos, em workers Laravel que sincronizam dados de APIs com MySQL e ClickHouse. Também contribuo para a telemetria de combustível em Go e para o agente em C# que localiza medidores na rede dos postos.</p>
+        </li>
+        <li>
+          <p class="career-date">Jun 2025 – ago 2026</p>
+          <h3>Tecnol Sistemas de Automação</h3>
+          <p class="career-role">Desenvolvimento Full Stack</p>
+          <p>Trabalhei com PHP e Vue.js em sistemas de registro de contratos veiculares e no desenvolvimento do site da TecShare. Participei de revisões de código, testes com QA e deploys via GitHub Actions.</p>
+        </li>
+        <li>
+          <p class="career-date">Set 2022 – jun 2025</p>
+          <h3>Infracon Engenharia e Comércio</h3>
+          <p class="career-role">Suporte de TI / Estagiário de TI</p>
+          <p>Prestei suporte aos usuários, administrei contas e domínio, organizei o inventário de ativos e escrevi consultas SQL para apoiar rotinas do TOTVS RM.</p>
+        </li>
+      </ol>
     </section>
   </main>
   <footer class="wrap"><span>© <span id="year">2026</span> Pedro Calazans</span><a href="#inicio">Voltar ao topo ↑</a></footer>

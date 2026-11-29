@@ -3,11 +3,10 @@ const projects = [
     id: 'pimp', title: 'Pimp', type: 'personal',
     summary: 'Interface neural por voz em desenvolvimento, projetada para interpretar comandos, consultar informações e acionar funções.',
     stack: ['Godot 4', 'GDScript', 'Áudio'],
-    details: [
-      'Implementei uma máquina de estados, expressões animadas e um sistema de comportamento que leva em conta energia e curiosidade.',
-      'Criei interações com objetos do quarto, persistência local de necessidades e captura e reprodução de áudio do microfone.',
-      'A arquitetura proposta separa o cliente Godot de um Core responsável por interpretar intenções, consultar fontes conectadas e acionar funções conforme permissões. Essas integrações estão no roadmap.',
-      'Validei o protótipo local com 72 verificações de lógica e integração no Godot.'
+    sections: [
+      ['Interação e estados', 'Implementei em Godot 4 e GDScript o ciclo de captura e reprodução de áudio e uma máquina de estados para o personagem. O protótipo diferencia a atividade do personagem da expressão visual e mantém a animação mesmo sem interação.'],
+      ['Autonomia local', 'Separei a decisão de comportamento da execução visual. Energia e curiosidade influenciam a escolha de ações, como explorar o quarto, dormir na cama ou brincar. As necessidades são persistidas localmente em JSON.'],
+      ['Arquitetura planejada', 'O cliente Godot cuida da interação. O Core previsto deve interpretar intenções, consultar fontes e acionar funções conforme permissões. O protótipo já valida comportamento e áudio local. A suíte Godot passou em 72 verificações.']
     ],
     url: 'https://github.com/calazans17/PIMP-RP', link: 'Ver no GitHub'
   },
@@ -15,10 +14,11 @@ const projects = [
     id: 'meta', title: 'Meta Financeira', type: 'personal',
     summary: 'Aplicativo compartilhado para registrar aportes e acompanhar o progresso de uma meta financeira.',
     stack: ['Flutter', 'Dart', 'Supabase'],
-    details: [
-      'Desenvolvi a experiência em pixel art para registrar contribuições, ver o histórico e acompanhar o progresso por pessoa e da meta compartilhada.',
-      'Usei Supabase para sincronizar aportes em tempo real e PostgreSQL com Row Level Security e PIN validado por hash.',
-      'Armazenei os valores em centavos para preservar a precisão monetária.'
+    image: 'meta-financeira-demo.png', alt: 'Demonstração do Meta Financeira com painel de progresso e desafio dos depósitos, ambos com dados fictícios',
+    sections: [
+      ['Experiência compartilhada', 'Desenvolvi em Flutter uma interface em pixel art para duas pessoas registrarem aportes e acompanharem o histórico e o progresso individual e total.'],
+      ['Sincronização', 'Usei Supabase para propagar alterações em tempo real e PostgreSQL para armazenar aportes em centavos, preservando a precisão dos valores.'],
+      ['Controle de acesso', 'Implementei autenticação por PIN validado por hash e políticas de Row Level Security nas tabelas do Supabase.']
     ]
   },
   {
@@ -26,10 +26,11 @@ const projects = [
     summary: 'Portal editorial de games e cultura pop com painel de redação e publicação automatizada.',
     stack: ['Astro', 'Supabase', 'GitHub Actions'],
     image: 'inventario.webp', alt: 'Capa de uma matéria sobre The Game Awards no Somos Inventário',
-    details: [
-      'Desenvolvi o portal e o painel de redação, da arquitetura ao deploy.',
-      'Implementei gestão de matérias e validações editoriais para apoiar o atendimento às políticas do Google AdSense.',
-      'Automatizei a publicação com GitHub Actions e GitHub Pages e configurei monitoramento de busca e audiência.'
+    sections: [
+      ['Portal e painel editorial', 'Desenvolvi sozinho o site em Astro e o fluxo de redação, da arquitetura ao deploy. Usei Supabase para persistência em PostgreSQL, autenticação do painel e armazenamento das mídias.'],
+      ['Qualidade editorial', 'Implementei criação, edição e exclusão de matérias, além de validação de tamanho mínimo, checagem de originalidade e alertas para a redatora.'],
+      ['Portal em produção', 'O Somos Inventário está no ar, com publicação automatizada via GitHub Actions e GitHub Pages. O portal reúne destaques editoriais, matérias em alta e busca pelo acervo.'],
+      ['Monitoramento de busca e audiência', 'Configurei SEO técnico e acompanho com a equipe os gráficos e dados do Google Search Console, como indexação, impressões e cliques na busca. No Google Analytics, monitoramos o tráfego, as páginas mais acessadas e o engajamento para entender como o público encontra e usa o portal.']
     ],
     url: 'https://somosinventario.com.br/', link: 'Visitar portal'
   },
@@ -37,11 +38,10 @@ const projects = [
     id: 'bi', title: 'BI da Rede Phoenix', type: 'work',
     summary: 'Integrações e pipelines de dados para a operação de uma rede de postos de combustível.',
     stack: ['Laravel', 'MySQL', 'ClickHouse', 'Docker'],
-    details: [
-      'Trabalho nos workers em PHP/Laravel, executados em Docker, que sincronizam a API do WebPosto com MySQL e ClickHouse, com rotinas dedicadas a caixa, vendas e Livro de Movimentação de Combustíveis (LMC).',
-      'As cargas incrementais rodam a cada 10 minutos. Como a API não informa quando um registro foi alterado, também trabalhamos com reprocessamento diário e uma rotina separada para reconciliar registros excluídos.',
-      'Adaptei as rotinas de integração com Trílogo e NF Mineira às particularidades de cada API. Também contribuí para a internacionalização do BI em inglês e espanhol, escrevo testes com PHPUnit e participo dos deploys via GitHub Actions.',
-      'O projeto é interno. O gráfico do portfólio é uma ilustração com dados fictícios.'
+    sections: [
+      ['Pipeline de dados', 'Atuo nos workers PHP/Laravel executados em Docker que sincronizam o WebPosto com MySQL e ClickHouse. As rotinas são separadas por caixa, vendas e Livro de Movimentação de Combustíveis (LMC).'],
+      ['Atualizações e reconciliação', 'As cargas incrementais rodam a cada 10 minutos. Como a API não fornece data de alteração por registro, o fluxo também inclui reprocessamento diário e reconciliação de exclusões.'],
+      ['Integrações e manutenção', 'Adaptei as rotinas de Trílogo e NF Mineira às limitações de cada API. Contribuí para a internacionalização em inglês e espanhol, escrevo testes com PHPUnit e participo dos deploys via GitHub Actions.']
     ]
   },
   {
@@ -49,9 +49,10 @@ const projects = [
     summary: 'Loja digital de cosméticos artesanais com catálogo, páginas de produto e checkout.',
     stack: ['Shopify', 'E-commerce'],
     image: 'choulli-home.webp', alt: 'Página inicial da loja Choulli Cosméticos',
-    details: [
-      'A loja foi montada em Shopify para uma boutique de skincare e perfumaria artesanal. A página inicial apresenta a marca e leva o visitante às coleções e aos produtos.',
-      'O fluxo de compra passa pelo catálogo, pelas fichas de produto e pelo carrinho, com pagamentos via Mercado Pago.'
+    sections: [
+      ['Integração com a API da Shopify', 'Implementei com a equipe a integração que consulta automaticamente os dados da loja na Shopify para alimentar a vitrine com informações de produtos gerenciadas na plataforma, reduzindo a necessidade de atualizar o catálogo manualmente.'],
+      ['Vitrine e descoberta', 'A loja Shopify apresenta a marca, organiza o catálogo por coleção e leva o visitante da vitrine à ficha de produto.'],
+      ['Fluxo de compra', 'As páginas de produto conectam o catálogo ao carrinho, e o checkout usa Mercado Pago. A captura mostra a página inicial pública.']
     ],
     url: 'https://choullicosmeticos.com/', link: 'Visitar loja'
   },
@@ -60,19 +61,23 @@ const projects = [
     summary: 'Site institucional desenvolvido em equipe durante minha experiência na Tecnol.',
     stack: ['Laravel', 'Vue.js', 'Tailwind CSS', 'Docker'],
     image: 'tecshare-home.webp', alt: 'Página inicial da TecShare com destaque para Tecnologia SDA',
-    details: [
-      'Participei do desenvolvimento do site institucional de ponta a ponta na Tecnol. Trabalhei com as rotas em Laravel e com a interface em Vue.js e Tailwind CSS, em ambiente Docker.',
-      'Na Tecnol, meu fluxo de trabalho também incluía revisão de código, validação com QA e deploys em homologação e produção via GitHub Actions.'
+    sections: [
+      ['Minha contribuição', 'Participei do desenvolvimento do site institucional na Tecnol, trabalhando nas rotas em Laravel e na interface em Vue.js e Tailwind CSS, em ambiente Docker.'],
+      ['Acessibilidade na interface', 'O site oferece modo de alto contraste e controles para aumentar ou restaurar o tamanho do texto. O widget VLibras permite acessar conteúdo em Língua Brasileira de Sinais (Libras) por meio de um avatar.'],
+      ['Experiência pública', 'A página inicial apresenta a Tecnologia SDA e encaminha o visitante para informações institucionais e páginas de produto. A ficha usa uma captura da página pública.'],
+      ['Fluxo de entrega', 'Na Tecnol, participei de revisão de código, validação com QA e deploys em homologação e produção via GitHub Actions.']
     ],
     url: 'https://tecshare.com.br/', link: 'Visitar site'
   },
   {
     id: 'shopee', title: 'Robo-Shopee', type: 'personal',
     summary: 'Automação para buscar ofertas, gerar links de afiliado e distribuir posts pelo WhatsApp.',
-    stack: ['Node.js', 'Express', 'GraphQL', 'PM2'],
-    details: [
-      'Integrei a API GraphQL de Afiliados da Shopee para coletar ofertas e gerar links rastreáveis.',
-      'Desenvolvi um painel web para agendar envios via WhatsApp, com execução contínua gerenciada pelo PM2.'
+    stack: ['Node.js', 'Express', 'GraphQL', 'Baileys', 'node-cron', 'PM2'],
+    sections: [
+      ['Cliente da API de Afiliados', 'Implementei o cliente GraphQL em Node.js com requisições assinadas em SHA-256. A consulta busca ofertas de produtos, permite filtrar por palavra-chave e obtém links de afiliado rastreáveis.'],
+      ['Painel de revisão', 'Criei uma API REST em Express e uma interface em HTML, CSS e JavaScript para buscar ofertas, editar legendas, escolher quais itens serão publicados e enviar a seleção em lote.'],
+      ['Agendamento e mensagens', 'Usei node-cron para agendar publicações no fuso America/Sao_Paulo. O bot formata o preço em reais e monta a mensagem com imagem, legenda e link. O envio ao grupo de WhatsApp usa Baileys.'],
+      ['Operação e validação', 'Configurei reconexão automática da sessão do WhatsApp sem duplicar o agendamento, logging com Pino e gerenciamento do processo com PM2. O modo de teste permite revisar as mensagens antes de enviá-las.']
     ],
     url: 'https://github.com/calazans17/Robo-Shopee', link: 'Ver no GitHub'
   },
@@ -80,10 +85,10 @@ const projects = [
     id: 'tanques', title: 'Telemetria de combustível', type: 'work',
     summary: 'Leitura em tempo real do nível dos tanques de 32 postos para apoiar o setor de Compras.',
     stack: ['Go', 'C#', 'Veeder-Root'],
-    details: [
-      'Participei do desenvolvimento da solução em Go que lê, em tempo real, os níveis dos tanques de 32 postos por meio de medidores Veeder-Root. Compras usa esses dados para decidir a reposição e cruza estoque com vendas para identificar perdas.',
-      'Também contribuí para um agente em C# instalado nas máquinas dos postos. Ele mapeia a rede local para localizar os medidores e coleta métricas das máquinas, como CPU e memória.',
-      'O painel acompanha o volume, a capacidade, o espaço livre, a autonomia estimada e alertas de água por tanque.'
+    sections: [
+      ['Leitura em campo', 'Participei da implementação em Go que lê em tempo real os níveis de combustível dos tanques de 32 postos, usando medidores Veeder-Root.'],
+      ['Descoberta de equipamentos', 'Contribuí para um agente em C# instalado nas máquinas dos postos. O agente mapeia a rede local para localizar medidores e coleta métricas de CPU e memória.'],
+      ['Apoio à operação', 'Compras usa a leitura para definir reposição e cruzar estoque com vendas. O painel acompanha volume, capacidade, espaço livre, autonomia estimada e alertas de água. A visualização do portfólio usa dados fictícios.']
     ]
   }
 ];
@@ -103,7 +108,6 @@ function renderTankPreview() {
 }
 const illustrations = {
   pimp: '<img src="assets/pimpolho.png" alt="Sprite sorridente do Pimp" loading="lazy">',
-  meta: '<div class="meta-avatars"><img src="assets/pedro-original.png" alt="" loading="lazy"><img src="assets/dupla-original.png" alt="" loading="lazy"></div><div class="meter" aria-hidden="true"><i></i></div><span class="art-label">ILUSTRAÇÃO</span>',
   shopee: '<span class="bot-art" aria-hidden="true">&gt;_</span>',
   bi: '<div class="dashboard" aria-hidden="true">BI / OPERAÇÕES<div class="bars"><i style="--bar:35%"></i><i style="--bar:54%"></i><i style="--bar:43%"></i><i style="--bar:77%"></i><i style="--bar:61%"></i><i style="--bar:89%"></i><i style="--bar:75%"></i></div></div><span class="art-label">DADOS FICTÍCIOS</span>',
   tanques: renderTankPreview(),
@@ -116,16 +120,58 @@ const filters = [...document.querySelectorAll('[data-filter]')];
 const tags = stack => '<ul class="tags">' + stack.map(tech => '<li>' + tech + '</li>').join('') + '</ul>';
 const label = type => type === 'personal' ? 'Projeto autoral' : 'Projeto profissional';
 
-grid.innerHTML = projects.map(project => {
+function renderArt(project) {
   const art = project.image
     ? '<img class="cover" src="assets/' + project.image + '" alt="' + project.alt + '" loading="lazy">'
     : illustrations[project.id];
-  return '<article class="card" data-type="' + project.type + '"><div class="art ' + project.id + '">' + art
-    + '</div><div class="card-copy"><p class="category">' + label(project.type) + '</p><h3>' + project.title
+  return '<div class="art ' + project.id + '">' + art + '</div>';
+}
+grid.innerHTML = projects.map(project => {
+  return '<article class="card" data-type="' + project.type + '">' + renderArt(project)
+    + '<div class="card-copy"><p class="category">' + label(project.type) + '</p><h3>' + project.title
     + '</h3><p class="summary">' + project.summary + '</p>' + tags(project.stack)
     + '<button type="button" class="details" data-project="' + project.id + '" aria-haspopup="dialog" aria-label="Detalhes de ' + project.title + '">Ver projeto ↗</button></div></article>';
 }).join('');
 
+function renderScreenshots(screenshots, galleryClass, label) {
+  return '<div class="' + galleryClass + '" aria-label="' + label + '">' + screenshots.map(([file, caption]) =>
+    '<figure><a href="assets/' + file + '" target="_blank" rel="noopener noreferrer" aria-label="Ampliar: ' + caption + '">'
+    + '<img src="assets/' + file + '" alt="' + caption + '"></a><figcaption>' + caption + '</figcaption></figure>'
+  ).join('') + '</div>';
+}
+function renderCaseVisual(project) {
+  if (project.id === 'tecshare') {
+    return renderScreenshots([
+      ['tecshare-contraste.png', 'Modo de alto contraste e controles de tamanho do texto'],
+      ['tecshare-vlibras.png', 'Widget VLibras com avatar de tradução']
+    ], 'tecshare-gallery', 'Recursos de acessibilidade da TecShare');
+  }
+  if (project.id === 'shopee') {
+    return '<ol class="shopee-flow" aria-label="Fluxo da automação"><li>API Shopee</li><li>Seleção e formatação</li><li>Envio no WhatsApp</li></ol>';
+  }
+  if (project.id === 'choulli') {
+    return renderScreenshots([
+      ['choulli-vitrine.png', 'Vitrine de produtos'],
+      ['choulli-ritual.png', 'Seção Ritual Choulli'],
+      ['choulli-colecao.png', 'Chamada para a coleção e rodapé']
+    ], 'choulli-gallery', 'Telas da loja Choulli');
+  }
+  if (project.id === 'inventario') {
+    const screenshots = [
+      ['inventario-home.jpg', 'Página inicial e destaque editorial'],
+      ['inventario-em-alta.jpg', 'Ranking de matérias em alta'],
+      ['inventario-busca.jpg', 'Busca de matérias no acervo']
+    ];
+    return renderScreenshots(screenshots, 'inventory-gallery', 'Telas do portal no celular');
+  }
+  if (project.id === 'pimp') {
+    const expressions = [['pimpolho.png', 'Feliz'], ['pimp-focused.png', 'Focado'], ['pimp-sleepy.png', 'Sonolento']];
+    return '<div class="pimp-gallery" aria-label="Expressões do personagem">' + expressions.map(([name, label]) =>
+      '<figure><img src="assets/' + name + '" alt=""><figcaption>' + label + '</figcaption></figure>'
+    ).join('') + '</div>';
+  }
+  return renderArt(project);
+}
 function filterProjects(selected) {
   filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter.dataset.filter === selected)));
   let visible = 0;
@@ -143,8 +189,10 @@ grid.addEventListener('click', event => {
   const project = projects.find(item => item.id === trigger.dataset.project);
   caseContent.innerHTML = '<p class="category">' + label(project.type) + '</p><h2 id="case-title">' + project.title
     + '</h2><p>' + project.summary + '</p>' + tags(project.stack)
-    + '<ul>' + project.details.map(detail => '<li>' + detail + '</li>').join('') + '</ul>'
-    + (project.id === 'tanques' ? renderTankPreview() : '')
+    + renderCaseVisual(project)
+    + '<div class="case-sections">' + project.sections.map(([heading, body]) =>
+      '<section><h3>' + heading + '</h3><p>' + body + '</p></section>'
+    ).join('') + '</div>'
     + (project.url ? '<a class="button primary" href="' + project.url + '" target="_blank" rel="noopener noreferrer">' + project.link + ' ↗</a>' : '');
   caseDialog.showModal();
 });
